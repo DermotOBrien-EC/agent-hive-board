@@ -1,0 +1,6 @@
+#!/bin/sh
+# Runs a sibling hive.py when one sits beside this shim (a run's support/ copy),
+# otherwise the project copy, so each run stays pinned to the hive.py it was made with.
+here="$(CDPATH= cd "$(dirname "$0")" && pwd)"
+if [ -f "$here/hive.py" ]; then py="$here/hive.py"; else py="$here/../hive/hive.py"; fi
+exec /usr/bin/python3 -I "$py" "$@"
